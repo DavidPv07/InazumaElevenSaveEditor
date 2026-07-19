@@ -1,0 +1,90 @@
+{
+  "languageToolStripMenuItem": "work",
+  "fileToolStripMenuItem1": "Archivo",
+  "openToolStripMenuItem1": "Abrir",
+  "saveToolStripMenuItem1": "Guardar",
+  "toolToolStripMenuItem": "Herramientas",
+  "managePlayerToolStripMenuItem": "Gestionar Jugador",
+  "recruitToolStripMenuItem": "Fichar",
+  "dismissToolStripMenuItem": "Echar",
+  "importToolStripMenuItem": "Importar",
+  "replaceToolStripMenuItem": "Reemplazar",
+  "exportToolStripMenuItem": "Exportar",
+  "manageTeamToolStripMenuItem": "Gestionar Equipo",
+  "addToolStripMenuItem": "Añadir",
+  "removeToolStripMenuItem": "Eliminar",
+  // Pestaña Info
+  "tabPage1": "Información",
+  "label23": "Participación",
+  "label13": "Goles",
+  "label43": "Género",
+  "label41": "Elemento",
+  "label16": "Jugador",
+  "label10": "Posición",
+  "label19": "Nivel",
+  "label7": "Aguante",
+  "label8": "Suerte",
+  "label6": "Velocidad",
+  "label9": "Puntos Entreno",
+  "label5": "Técnica",
+  "label4": "Control",
+  "label3": "Defensa",
+  "label14": "PE",
+  "label2": "Regate",
+  "label1": "Tiro",
+  "label21": "Puntos Invertidos",
+  "label15": "PT",
+  "resetButton": "Reiniciar",
+  "keyPlayerCheckBox": "Jugador Clave",
+
+  // styles
+  "styleBox_All": "Todos",
+  "styleBox_Lively": "Animado",
+  "styleBox_Fun": "Divertido",
+  "styleBox_Fierce": "Feroz",
+  "styleBox_Cool": "Genial",
+  "styleBox_Cute": "Adorable",
+
+  // Genero
+  "Gender_Boy": "Chico",
+  "Gender_Girl": "Chica",
+  // Elemento
+  "Element_Fire": "Fuego",
+  "Element_Wind": "Viento",
+  "Element_Wood": "Bosque",
+  "Element_Earth": "Tierra",
+  "Element_Void": "Vacío",
+  // Posicion
+  "Position_Forward": "Delantero",
+  "Position_Midfielder": "Centrocampista",
+  "Position_Defender": "Defensa",
+  "Position_Goalkeeper": "Portero",
+
+  // Pestaña Special Moves
+  "tabPage2": "Supertecnicas",
+  "label17": "EGS/Totem",
+  "label18": "Nv.",
+  "label20": "Nv.",
+  "moveLabel1": "Supert 1",
+  "moveLabel2": "Supert 2",
+  "moveLabel3": "Supert 3",
+  "moveLabel4": "Supert 4",
+  "moveLabel5": "Supert 5",
+  "moveLabel6": "Supert 6",
+
+  "moveCheckBox6": "Desbloquear",
+  "moveCheckBox5": "Desbloquear",
+  "moveCheckBox4": "Desbloquear",
+  "moveCheckBox3": "Desbloquear",
+  "moveCheckBox2": "Desbloquear",
+  "moveCheckBox1": "Desbloquear",
+  // Miximax
+  "miximaxAvatarLabel": "Aura",
+  "moveLabel8": "Supert 2",
+  "moveLabel7": "Supert 1"
+
+
+
+
+
+}

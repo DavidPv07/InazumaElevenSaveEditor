@@ -18,6 +18,7 @@ namespace InazumaElevenSaveEditor
         public ISave Save = null;
 
         private List<int> SelectedPlayers = null;
+        private Player currentPlayer;
 
         public Welcome(string path)
         {
@@ -131,9 +132,7 @@ namespace InazumaElevenSaveEditor
 
             // Print General Player Information
             nameBox.SelectedItem = nameBox.Items.Cast<Player>().FirstOrDefault(p => p.ID == player.ID);
-            positionBox.Text = player.Position?.ToString() ?? "Goalkeeper";
-            elementBox.Text = player.Element.ToString();
-            genderBox.Text = player.Gender.ToString();
+            UpdatePlayerInfoBoxes(player);
             levelNumericUpDown.Value = player.Level;
             styleBox.SelectedIndex = player.Style;
             scoreNumericUpDown.Value = player.Score;
@@ -612,6 +611,127 @@ namespace InazumaElevenSaveEditor
             }
 
             return player;
+        }
+
+        // Menu Traductor
+        private void EnglishToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Lang.Current = "en";
+            Lang.Load();
+            RefreshUITexts();
+        }
+
+
+        private void SpanishToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Lang.Current = "es";
+            Lang.Load();
+            RefreshUITexts();
+        }
+        private void RefreshUITexts()
+        {
+            languageToolStripMenuItem.Text = Lang.Get("languageToolStripMenuItem", "Language");
+            // File
+            fileToolStripMenuItem1.Text = Lang.Get("fileToolStripMenuItem1", "File");
+            openToolStripMenuItem1.Text = Lang.Get("openToolStripMenuItem1", "Open");
+            saveToolStripMenuItem1.Text = Lang.Get("saveToolStripMenuItem1", "Save");
+            // Tool
+            toolToolStripMenuItem.Text = Lang.Get("toolToolStripMenuItem", "Tool");
+            managePlayerToolStripMenuItem.Text = Lang.Get("managePlayerToolStripMenuItem", "Manage Player");
+            recruitToolStripMenuItem.Text = Lang.Get("recruitToolStripMenuItem", "Recruit");
+            dismissToolStripMenuItem.Text = Lang.Get("dismissToolStripMenuItem", "Dismiss");
+            importToolStripMenuItem.Text = Lang.Get("importToolStripMenuItem", "Import");
+            replaceToolStripMenuItem.Text = Lang.Get("replaceToolStripMenuItem", "Replace");
+            exportToolStripMenuItem.Text = Lang.Get("exportToolStripMenuItem", "Export");
+            // Manage Player Tab
+            managePlayerTabToolStripMenuItem.Text = Lang.Get("managePlayerTabToolStripMenuItem", "Manage Player Tab");
+            addToolStripMenuItem.Text = Lang.Get("addToolStripMenuItem", "Add");
+            removeToolStripMenuItem.Text = Lang.Get("removeToolStripMenuItem", "Remove");
+            // Info 
+            tabPage1.Text = Lang.Get("tabPage1", "Informations");
+            label13.Text = Lang.Get("label13", "Score");
+            label23.Text = Lang.Get("label23", "Participation");
+            label43.Text = Lang.Get("label43", "Gender");
+            label41.Text = Lang.Get("label41", "Element");
+            label16.Text = Lang.Get("label16", "Player");
+            label10.Text = Lang.Get("label10", "Position");
+            label19.Text = Lang.Get("label19", "Level");
+            label7.Text = Lang.Get("label7", "Stamina");
+            label8.Text = Lang.Get("label8", "Luck");
+            label6.Text = Lang.Get("label6", "Speed");
+            label9.Text = Lang.Get("label9", "Training Point");
+            label5.Text = Lang.Get("label5", "Technique");
+            label4.Text = Lang.Get("label4", "Catch");
+            label3.Text = Lang.Get("label3", "Block");
+            label14.Text = Lang.Get("label14", "FP");
+            label2.Text = Lang.Get("label2", "Dribble");
+            label1.Text = Lang.Get("label1", "Kick");
+            label21.Text = Lang.Get("label21", "Invested Point");
+            label15.Text = Lang.Get("label15", "TP");
+            resetButton.Text = Lang.Get("resetButton", "Reset");
+            keyPlayerCheckBox.Text = Lang.Get("keyPlayerCheckBox", "Key Player");
+            // Special Moves
+            tabPage2.Text = Lang.Get("tabPage2", "Special Moves");
+            label17.Text = Lang.Get("label17", "Fighting Spirit/Soul");
+            label18.Text = Lang.Get("label18", "Lv.");
+            label20.Text = Lang.Get("label20", "Lv.");
+            moveLabel1.Text = Lang.Get("moveLabel1", "Move 1");
+            moveLabel2.Text = Lang.Get("moveLabel2", "Move 2");
+            moveLabel3.Text = Lang.Get("moveLabel3", "Move 3");
+            moveLabel4.Text = Lang.Get("moveLabel4", "Move 4");
+            moveLabel5.Text = Lang.Get("moveLabel5", "Move 5");
+            moveLabel6.Text = Lang.Get("moveLabel6", "Move 6");
+
+
+            moveCheckBox6.Text = Lang.Get("moveCheckBox6", "Unlock");
+            moveCheckBox5.Text = Lang.Get("moveCheckBox5", "Unlock");
+            moveCheckBox4.Text = Lang.Get("moveCheckBox4", "Unlock");
+            moveCheckBox3.Text = Lang.Get("moveCheckBox3", "Unlock");
+            moveCheckBox2.Text = Lang.Get("moveCheckBox2", "Unlock");
+            moveCheckBox1.Text = Lang.Get("moveCheckBox1", "Unlock");
+            // Miximax
+            miximaxAvatarLabel.Text = Lang.Get("miximaxAvatarLabel", "Spirit");
+            moveLabel7.Text = Lang.Get("moveLabel7", "Move 1");
+            moveLabel8.Text = Lang.Get("moveLabel8", "Move 2");
+
+
+
+
+
+            // style box
+            int previousIndex = styleBox.SelectedIndex;   // <- declaración
+
+            string[] styleKeys = { "All", "Lively", "Fun", "Fierce", "Cool", "Cute" };
+
+            styleBox.Items.Clear();
+            foreach (string key in styleKeys)
+            {
+                styleBox.Items.Add(Lang.Get("styleBox_" + key, key));
+            }
+
+            if (previousIndex >= 0 && previousIndex < styleBox.Items.Count)  // <- uso
+            {
+                styleBox.SelectedIndex = -1;
+                styleBox.SelectedIndex = previousIndex;
+            }
+            // Position - Gender - Element  Box
+            if (currentPlayer != null)
+            {
+                UpdatePlayerInfoBoxes(currentPlayer);
+            }
+
+
+
+
+        }
+        // Cambiar idioma de los datos de jugador
+        private void UpdatePlayerInfoBoxes(Player player)
+        {
+            currentPlayer = player;
+
+            genderBox.Text = Lang.Get("Gender_" + player.Gender.ToString(), player.Gender.ToString());
+            elementBox.Text = Lang.Get("Element_" + player.Element.ToString(), player.Element.ToString());
+            positionBox.Text = Lang.Get("Position_" + player.Position.ToString(), player.Position.ToString());
         }
 
         private void OpenToolStripMenuItem1_Click(object sender, EventArgs e)
